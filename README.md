@@ -4,7 +4,7 @@ A short point-and-click adventure in the style of the classic 16-bit adventure g
 
 It's February 1815. Napoleon has spent ten months as Emperor of Elba, a small island off the coast of Italy, and he would like to leave. Colonel Campbell, the British commissioner, keeps a close watch on him, and an English warship sits on the horizon. Explore Portoferraio, pick things up, try them on everything, and talk your way off the island. The game ends when Napoleon sails away.
 
-**[Play it in your browser](https://rossgoodwin.com/Elba/)**
+**[Play it in your browser](https://rossgoodwin.com/elba/)**
 
 ## How to play
 
