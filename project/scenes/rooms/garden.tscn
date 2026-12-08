@@ -1,0 +1,214 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://engine/room.gd" id="room"]
+
+[ext_resource type="Script" path="res://engine/hotspot.gd" id="hot"]
+
+[ext_resource type="Script" path="res://engine/cond_sprite.gd" id="cond"]
+
+[ext_resource type="Texture2D" path="res://art/rooms/garden.svg" id="bg"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/hole.svg" id="t_hole"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/spade_room.svg" id="t_spade"]
+
+[sub_resource type="RectangleShape2D" id="shape_sea_garden"]
+size = Vector2(240, 26)
+
+[sub_resource type="RectangleShape2D" id="shape_garden_gate"]
+size = Vector2(24, 46)
+
+[sub_resource type="RectangleShape2D" id="shape_orange_tree"]
+size = Vector2(62, 88)
+
+[sub_resource type="RectangleShape2D" id="shape_hole"]
+size = Vector2(26, 10)
+
+[sub_resource type="RectangleShape2D" id="shape_beehive"]
+size = Vector2(24, 25)
+
+[sub_resource type="RectangleShape2D" id="shape_bench"]
+size = Vector2(42, 21)
+
+[sub_resource type="RectangleShape2D" id="shape_shed"]
+size = Vector2(50, 65)
+
+[sub_resource type="RectangleShape2D" id="shape_spade"]
+size = Vector2(13, 31)
+
+[sub_resource type="RectangleShape2D" id="shape_villa_door"]
+size = Vector2(26, 70)
+
+[node name="Garden" type="Node2D"]
+script = ExtResource("room")
+room_id = "garden"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Overlays" type="Node2D" parent="."]
+
+[node name="hole" type="Sprite2D" parent="Overlays"]
+position = Vector2(70, 102)
+texture = ExtResource("t_hole")
+centered = false
+script = ExtResource("cond")
+visible_if = "flag:dug"
+
+[node name="spade" type="Sprite2D" parent="Overlays"]
+position = Vector2(274, 76)
+texture = ExtResource("t_spade")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:took_spade"
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="sea_garden" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 56)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "sea_garden"
+default_verb = "look"
+walk_to = Vector2(120, 112)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/sea_garden"]
+position = Vector2(120.0, 13.0)
+shape = SubResource("shape_sea_garden")
+
+[node name="garden_gate" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 62)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "garden_gate"
+default_verb = "walk"
+walk_to = Vector2(8, 116)
+face = "auto"
+exit_to = "town"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/garden_gate"]
+position = Vector2(12.0, 23.0)
+shape = SubResource("shape_garden_gate")
+
+[node name="orange_tree" type="Area2D" parent="Hotspots"]
+position = Vector2(52, 18)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "orange_tree"
+default_verb = "look"
+walk_to = Vector2(98, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/orange_tree"]
+position = Vector2(31.0, 44.0)
+shape = SubResource("shape_orange_tree")
+
+[node name="hole" type="Area2D" parent="Hotspots"]
+position = Vector2(68, 100)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "hole"
+default_verb = "look"
+walk_to = Vector2(98, 114)
+face = "auto"
+visible_if = "flag:dug"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/hole"]
+position = Vector2(13.0, 5.0)
+shape = SubResource("shape_hole")
+
+[node name="beehive" type="Area2D" parent="Hotspots"]
+position = Vector2(126, 80)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "beehive"
+default_verb = "look"
+walk_to = Vector2(140, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/beehive"]
+position = Vector2(12.0, 12.5)
+shape = SubResource("shape_beehive")
+
+[node name="bench" type="Area2D" parent="Hotspots"]
+position = Vector2(160, 84)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "bench"
+default_verb = "look"
+walk_to = Vector2(180, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/bench"]
+position = Vector2(21.0, 10.5)
+shape = SubResource("shape_bench")
+
+[node name="shed" type="Area2D" parent="Hotspots"]
+position = Vector2(224, 40)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "shed"
+default_verb = "look"
+walk_to = Vector2(250, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/shed"]
+position = Vector2(25.0, 32.5)
+shape = SubResource("shape_shed")
+
+[node name="spade" type="Area2D" parent="Hotspots"]
+position = Vector2(272, 75)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "spade"
+default_verb = "look"
+walk_to = Vector2(276, 114)
+face = "auto"
+visible_if = "!flag:took_spade"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/spade"]
+position = Vector2(6.5, 15.5)
+shape = SubResource("shape_spade")
+
+[node name="villa_door" type="Area2D" parent="Hotspots"]
+position = Vector2(294, 36)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "villa_door"
+default_verb = "walk"
+walk_to = Vector2(304, 114)
+face = "auto"
+exit_to = "study"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/villa_door"]
+position = Vector2(13.0, 35.0)
+shape = SubResource("shape_villa_door")
+
+[node name="WalkArea" type="Polygon2D" parent="."]
+color = Color(0.3, 1, 0.5, 0.3)
+polygon = PackedVector2Array(0, 107, 320, 107, 320, 142, 0, 142)
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="entry_study" type="Marker2D" parent="Entries"]
+position = Vector2(300, 118)
+metadata/face = "left"
+
+[node name="entry_town" type="Marker2D" parent="Entries"]
+position = Vector2(14, 120)
+metadata/face = "right"
+
+[node name="entry_start" type="Marker2D" parent="Entries"]
+position = Vector2(150, 124)
+metadata/face = "right"

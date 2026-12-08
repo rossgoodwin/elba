@@ -1,0 +1,84 @@
+{
+  "look": [
+    "It is {the_target}. I have inspected it and found it adequate.",
+    "{The_target}. I have seen better, and I have seen Austerlitz."
+  ],
+  "take": [
+    "I cannot take {the_target}. I tried taking Russia. It went badly.",
+    "{The_target} stays. Not everything needs to be annexed.",
+    "If I take {the_target}, someone will write a book about it. No.",
+    "I am an emperor, not a magpie."
+  ],
+  "take_held": [
+    "I already have {the_target}. I am thorough, not greedy.",
+    "{The_target} is already mine. Like most of Europe, once."
+  ],
+  "open": [
+    "{The_target} does not open. Few things on this island do, apart from the sea.",
+    "I have opened congresses, offensives and a great many letters. Never {the_target}.",
+    "I try to open {the_target}. It stays closed, like the English mind."
+  ],
+  "talk": [
+    "I address {the_target}. It listens better than my marshals ever did.",
+    "{The_target} says nothing. Unlike my critics.",
+    "Silence. {The_target} must be British."
+  ],
+  "use": [
+    "Use {the_target}? For what? Give me an objective.",
+    "I fiddle with {the_target}. Nothing happens. Rather like the Congress of Vienna.",
+    "I have commanded six hundred thousand men. I cannot think what to do with {the_target}."
+  ],
+  "use_item": [
+    "I apply {the_item} to {the_target}. History will not record this.",
+    "{The_item} and {the_target} have nothing in common, apart from me.",
+    "I have joined stranger things. Prussia and Austria, for example. Not {the_item} and {the_target}.",
+    "No. Even I have limits, and I have very few."
+  ],
+  "give_item": [
+    "I offer {the_item} to {the_target}. {The_target} declines, with dignity.",
+    "Giving {the_item} to {the_target} would confuse us both.",
+    "{The_target} has no use for {the_item}. I respect that. Few things know their own minds."
+  ],
+  "same_item": [
+    "I apply {the_item} to itself. Philosophers would call this profound. I call it Tuesday."
+  ],
+  "item:spade": [
+    "I dig at {the_target}. {The_target} is not the kind of thing that has dirt under it.",
+    "A spade solves many problems. Not {the_target}."
+  ],
+  "item:key": [
+    "The key does not fit {the_target}. It is a very particular key. I chose it myself."
+  ],
+  "item:gold": [
+    "Bribe {the_target}? I respect its integrity too much. And I need the money.",
+    "{The_target} cannot be bought. Everything else on this island can."
+  ],
+  "item:wine": [
+    "Pour wine on {the_target}? A waste of the only good thing on this island, apart from me.",
+    "I offer {the_target} a drink. {The_target} remains sober, and somehow disapproving."
+  ],
+  "item:spyglass": [
+    "Through the spyglass, {the_target} looks enormous and no more useful.",
+    "I study {the_target} closely. Too closely. I have learned nothing and regretted much."
+  ],
+  "item:letter": [
+    "I show my wife's letter to {the_target}. It, too, is unmoved.",
+    "I read the letter aloud to {the_target}. Even {the_target} wants a fourth line."
+  ],
+  "item:bicorne": [
+    "I set my hat upon {the_target}. It is now the emperor of itself. I take the hat back before it gets ideas.",
+    "{The_target} in a bicorne. Magnificent. Also absurd. I remove it."
+  ],
+  "item:beeflag": [
+    "I drape the flag over {the_target}. I have annexed it. Elba grows.",
+    "I plant my flag on {the_target}. {The_target} is now sovereign Elban territory, until I pick the flag up again."
+  ],
+  "item:cannonball": [
+    "I roll the cannonball at {the_target}. It rolls back. Even the ammunition has turned against me.",
+    "I could throw it at {the_target}, if I had a cannon handy and a grudge."
+  ],
+  "item:biscuit": [
+    "I tap the biscuit against {the_target}. {The_target} chips first.",
+    "I offer {the_target} a biscuit. Nobody, in the history of the navy, has accepted one gladly."
+  ]
+}

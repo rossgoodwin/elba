@@ -1,0 +1,210 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://engine/room.gd" id="room"]
+
+[ext_resource type="Script" path="res://engine/hotspot.gd" id="hot"]
+
+[ext_resource type="Script" path="res://engine/cond_sprite.gd" id="cond"]
+
+[ext_resource type="Texture2D" path="res://art/rooms/fort.svg" id="bg"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/partridge.svg" id="t_partridge"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/sentry.svg" id="t_sentry"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/sentry_asleep.svg" id="t_sentry_asleep"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/spyglass_room.svg" id="t_spyglass"]
+
+[sub_resource type="RectangleShape2D" id="shape_sea_fort"]
+size = Vector2(320, 50)
+
+[sub_resource type="RectangleShape2D" id="shape_partridge"]
+size = Vector2(34, 22)
+
+[sub_resource type="RectangleShape2D" id="shape_lighthouse"]
+size = Vector2(34, 100)
+
+[sub_resource type="RectangleShape2D" id="shape_cannonballs"]
+size = Vector2(32, 26)
+
+[sub_resource type="RectangleShape2D" id="shape_cannon"]
+size = Vector2(50, 22)
+
+[sub_resource type="RectangleShape2D" id="shape_sentry"]
+size = Vector2(24, 56)
+
+[sub_resource type="RectangleShape2D" id="shape_spyglass"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="shape_fort_stairs_down"]
+size = Vector2(16, 42)
+
+[node name="Fort" type="Node2D"]
+script = ExtResource("room")
+room_id = "fort"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Overlays" type="Node2D" parent="."]
+
+[node name="partridge" type="Sprite2D" parent="Overlays"]
+position = Vector2(150, 62)
+texture = ExtResource("t_partridge")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:campbell_gone"
+
+[node name="sentry" type="Sprite2D" parent="Overlays"]
+position = Vector2(162, 61)
+texture = ExtResource("t_sentry")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:sentry_asleep"
+
+[node name="sentry_asleep" type="Sprite2D" parent="Overlays"]
+position = Vector2(168, 90)
+texture = ExtResource("t_sentry_asleep")
+centered = false
+script = ExtResource("cond")
+visible_if = "flag:sentry_asleep"
+
+[node name="spyglass" type="Sprite2D" parent="Overlays"]
+position = Vector2(212, 110)
+texture = ExtResource("t_spyglass")
+centered = false
+script = ExtResource("cond")
+visible_if = "flag:sentry_asleep !flag:took_spyglass"
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="sea_fort" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 40)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "sea_fort"
+default_verb = "look"
+walk_to = Vector2(140, 120)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/sea_fort"]
+position = Vector2(160.0, 25.0)
+shape = SubResource("shape_sea_fort")
+
+[node name="partridge" type="Area2D" parent="Hotspots"]
+position = Vector2(146, 58)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "partridge"
+default_verb = "look"
+walk_to = Vector2(150, 120)
+face = "auto"
+visible_if = "!flag:campbell_gone"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/partridge"]
+position = Vector2(17.0, 11.0)
+shape = SubResource("shape_partridge")
+
+[node name="lighthouse" type="Area2D" parent="Hotspots"]
+position = Vector2(248, 0)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "lighthouse"
+default_verb = "look"
+walk_to = Vector2(262, 120)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/lighthouse"]
+position = Vector2(17.0, 50.0)
+shape = SubResource("shape_lighthouse")
+
+[node name="cannonballs" type="Area2D" parent="Hotspots"]
+position = Vector2(28, 90)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "cannonballs"
+default_verb = "look"
+walk_to = Vector2(46, 122)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/cannonballs"]
+position = Vector2(16.0, 13.0)
+shape = SubResource("shape_cannonballs")
+
+[node name="cannon" type="Area2D" parent="Hotspots"]
+position = Vector2(70, 96)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "cannon"
+default_verb = "look"
+walk_to = Vector2(100, 122)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/cannon"]
+position = Vector2(25.0, 11.0)
+shape = SubResource("shape_cannon")
+
+[node name="sentry" type="Area2D" parent="Hotspots"]
+position = Vector2(164, 60)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "sentry"
+default_verb = "talk"
+walk_to = Vector2(198, 122)
+face = "left"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/sentry"]
+position = Vector2(12.0, 28.0)
+shape = SubResource("shape_sentry")
+
+[node name="spyglass" type="Area2D" parent="Hotspots"]
+position = Vector2(210, 106)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "spyglass"
+default_verb = "look"
+walk_to = Vector2(220, 122)
+face = "auto"
+visible_if = "flag:sentry_asleep !flag:took_spyglass"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/spyglass"]
+position = Vector2(10.0, 5.0)
+shape = SubResource("shape_spyglass")
+
+[node name="fort_stairs_down" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 102)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "fort_stairs_down"
+default_verb = "walk"
+walk_to = Vector2(14, 126)
+face = "auto"
+exit_to = "town"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/fort_stairs_down"]
+position = Vector2(8.0, 21.0)
+shape = SubResource("shape_fort_stairs_down")
+
+[node name="WalkArea" type="Polygon2D" parent="."]
+color = Color(0.3, 1, 0.5, 0.3)
+polygon = PackedVector2Array(14, 115, 300, 115, 300, 142, 14, 142)
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="entry_town" type="Marker2D" parent="Entries"]
+position = Vector2(22, 126)
+metadata/face = "right"
+
+[node name="entry_start" type="Marker2D" parent="Entries"]
+position = Vector2(150, 126)
+metadata/face = "right"

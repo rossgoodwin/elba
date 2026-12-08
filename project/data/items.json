@@ -1,0 +1,52 @@
+{
+  "spade": {
+    "name": "spade",
+    "icon": "res://art/icons/spade.svg",
+    "look": "A gardener's spade. I have moved whole armies. I can move some dirt."
+  },
+  "key": {
+    "name": "iron key",
+    "icon": "res://art/icons/key.svg",
+    "look": "The strongbox key. I buried it under the orange tree so I would not spend the escape fund on oranges. A brilliant plan, apart from the forgetting."
+  },
+  "gold": {
+    "name": "bag of napoléons",
+    "icon": "res://art/icons/gold.svg",
+    "look": "Gold napoléons. Every coin carries my face. I find them very persuasive."
+  },
+  "wine": {
+    "name": "bottle of Aleatico",
+    "icon": "res://art/icons/wine.svg",
+    "look": "Aleatico, the island's sweet red. Strong enough to put a sentry to sleep, or a Commissioner to song."
+  },
+  "spyglass": {
+    "name": "spyglass",
+    "icon": "res://art/icons/spyglass.svg",
+    "look": "A brass spyglass. It brings faraway things close. It works best from somewhere high."
+  },
+  "letter": {
+    "name": "letter from Marie Louise",
+    "icon": "res://art/icons/letter.svg",
+    "look": "A letter from my wife in Vienna. Four lines, three of them about the weather. It reached me by way of Florence, like everything here."
+  },
+  "bicorne": {
+    "name": "spare bicorne",
+    "icon": "res://art/icons/bicorne.svg",
+    "look": "My spare hat. Worn sideways it means business. Worn front to back it means I have lost a bet."
+  },
+  "beeflag": {
+    "name": "flag of Elba",
+    "icon": "res://art/icons/beeflag.svg",
+    "look": "The flag of Elba: white, one red stripe, three golden bees. I designed it in an afternoon. Some men conquer. Some men also do flags."
+  },
+  "cannonball": {
+    "name": "cannonball",
+    "icon": "res://art/icons/cannonball.svg",
+    "look": "Twelve pounds of iron. Artillery was my first love. She was always very direct."
+  },
+  "biscuit": {
+    "name": "ship's biscuit",
+    "icon": "res://art/icons/biscuit.svg",
+    "look": "Ship's biscuit. Older than my reign, and likely to outlast it."
+  }
+}

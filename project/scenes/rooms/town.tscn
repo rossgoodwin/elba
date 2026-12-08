@@ -1,0 +1,201 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://engine/room.gd" id="room"]
+
+[ext_resource type="Script" path="res://engine/hotspot.gd" id="hot"]
+
+[ext_resource type="Script" path="res://engine/cond_sprite.gd" id="cond"]
+
+[ext_resource type="Texture2D" path="res://art/rooms/town.svg" id="bg"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/campbell.svg" id="t_campbell"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/wine_bottle.svg" id="t_wine"]
+
+[sub_resource type="RectangleShape2D" id="shape_tavern"]
+size = Vector2(66, 96)
+
+[sub_resource type="RectangleShape2D" id="shape_tavern_sign"]
+size = Vector2(22, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_wine"]
+size = Vector2(30, 27)
+
+[sub_resource type="RectangleShape2D" id="shape_cafe_table"]
+size = Vector2(36, 27)
+
+[sub_resource type="RectangleShape2D" id="shape_campbell"]
+size = Vector2(22, 54)
+
+[sub_resource type="RectangleShape2D" id="shape_porta"]
+size = Vector2(36, 62)
+
+[sub_resource type="RectangleShape2D" id="shape_fort_stairs"]
+size = Vector2(28, 74)
+
+[sub_resource type="RectangleShape2D" id="shape_town_path"]
+size = Vector2(10, 38)
+
+[node name="Town" type="Node2D"]
+script = ExtResource("room")
+room_id = "town"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Overlays" type="Node2D" parent="."]
+
+[node name="campbell" type="Sprite2D" parent="Overlays"]
+position = Vector2(152, 53)
+texture = ExtResource("t_campbell")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:campbell_gone"
+
+[node name="wine" type="Sprite2D" parent="Overlays"]
+position = Vector2(83, 80)
+texture = ExtResource("t_wine")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:took_wine"
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="tavern" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 10)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "tavern"
+default_verb = "look"
+walk_to = Vector2(40, 116)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/tavern"]
+position = Vector2(33.0, 48.0)
+shape = SubResource("shape_tavern")
+
+[node name="tavern_sign" type="Area2D" parent="Hotspots"]
+position = Vector2(68, 52)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "tavern_sign"
+default_verb = "look"
+walk_to = Vector2(79, 116)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/tavern_sign"]
+position = Vector2(11.0, 8.0)
+shape = SubResource("shape_tavern_sign")
+
+[node name="wine" type="Area2D" parent="Hotspots"]
+position = Vector2(67, 80)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "wine"
+default_verb = "look"
+walk_to = Vector2(82, 116)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/wine"]
+position = Vector2(15.0, 13.5)
+shape = SubResource("shape_wine")
+
+[node name="cafe_table" type="Area2D" parent="Hotspots"]
+position = Vector2(122, 80)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "cafe_table"
+default_verb = "look"
+walk_to = Vector2(146, 118)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/cafe_table"]
+position = Vector2(18.0, 13.5)
+shape = SubResource("shape_cafe_table")
+
+[node name="campbell" type="Area2D" parent="Hotspots"]
+position = Vector2(155, 53)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "campbell"
+default_verb = "talk"
+walk_to = Vector2(186, 118)
+face = "left"
+visible_if = "!flag:campbell_gone"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/campbell"]
+position = Vector2(11.0, 27.0)
+shape = SubResource("shape_campbell")
+
+[node name="porta" type="Area2D" parent="Hotspots"]
+position = Vector2(196, 44)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "porta"
+default_verb = "walk"
+walk_to = Vector2(214, 112)
+face = "auto"
+exit_to = "harbor"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/porta"]
+position = Vector2(18.0, 31.0)
+shape = SubResource("shape_porta")
+
+[node name="fort_stairs" type="Area2D" parent="Hotspots"]
+position = Vector2(292, 34)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "fort_stairs"
+default_verb = "walk"
+walk_to = Vector2(306, 114)
+face = "auto"
+exit_to = "fort"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/fort_stairs"]
+position = Vector2(14.0, 37.0)
+shape = SubResource("shape_fort_stairs")
+
+[node name="town_path" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 106)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "town_path"
+default_verb = "walk"
+walk_to = Vector2(6, 122)
+face = "auto"
+exit_to = "garden"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/town_path"]
+position = Vector2(5.0, 19.0)
+shape = SubResource("shape_town_path")
+
+[node name="WalkArea" type="Polygon2D" parent="."]
+color = Color(0.3, 1, 0.5, 0.3)
+polygon = PackedVector2Array(0, 109, 320, 109, 320, 142, 0, 142)
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="entry_garden" type="Marker2D" parent="Entries"]
+position = Vector2(14, 122)
+metadata/face = "right"
+
+[node name="entry_harbor" type="Marker2D" parent="Entries"]
+position = Vector2(214, 114)
+metadata/face = "left"
+
+[node name="entry_fort" type="Marker2D" parent="Entries"]
+position = Vector2(300, 118)
+metadata/face = "left"
+
+[node name="entry_start" type="Marker2D" parent="Entries"]
+position = Vector2(150, 124)
+metadata/face = "right"

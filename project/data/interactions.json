@@ -1,0 +1,322 @@
+{
+  "napoleon": {
+    "name": "Napoleon", "article": "",
+    "look": {"cycle": [
+      "Five foot seven, in honest measure. The English convert my height into their own units, out of spite.",
+      "The Emperor of the French, now Emperor of Elba. A demotion of several hundred thousand square miles.",
+      "Still handsome. Exile agrees with me. I do not agree with exile."
+    ]},
+    "talk": "I would talk to myself, but I already know what I think.",
+    "take": "I have already taken myself very seriously.",
+    "open": "My heart is open only to France.",
+    "use": "I am already in use. Constantly.",
+    "use:*": "I apply {the_item} to myself. Nothing improves. I was already perfect."
+  },
+
+  "window": {
+    "name": "window",
+    "look": "The sea. It surrounds me on all sides, like the Allies, but wetter.",
+    "open": "I open the window. The air reminds me I am on an island. I close the window.",
+    "use:spyglass": "From down here I see only the garden wall. A spyglass wants height."
+  },
+  "map": {
+    "name": "map of France",
+    "look": "France. From here she looks so small. Everything I love looks small from Elba.",
+    "use": "I trace the road from the coast to Paris with my finger. Twenty days, if the roads are kind and the army is kinder.",
+    "take": "The map stays. I know every road on it by heart."
+  },
+  "bust": {
+    "name": "marble bust",
+    "look": "A bust of myself. They got my good side. I have only good sides.",
+    "talk": "I tell the bust it has done well. It agrees with me. We have always gotten along.",
+    "take": "It weighs as much as a small cannon and has a fraction of the charm.",
+    "use:bicorne": "I put the spare hat on the bust. Now there are two emperors in this room, and the room is not big enough. I take the hat back."
+  },
+  "desk": {
+    "name": "desk",
+    "look": "My desk. From here I govern Elba: twelve thousand souls, three iron mines and a great many goats.",
+    "open": "The drawers hold my decrees on road repair. I have conquered larger things than Elban potholes, though not many.",
+    "use": "I sign a decree ordering the goats to be more punctual. Elba runs like a clock now."
+  },
+  "letter": {
+    "name": "letter",
+    "look": "A letter, lying on the desk where I left it. I read it twice, hoping for a fourth line.",
+    "take": {"say": "My wife's letter. I shall keep it close.", "do": ["add:letter", "set:took_letter"]},
+    "open": "I unfold it. The weather in Vienna remains fine. I fold it again."
+  },
+  "strongbox": {
+    "name": "strongbox",
+    "look": {"if": "flag:box_open",
+      "then": "The strongbox, empty now. Like the promises of the Bourbons.",
+      "else": "My strongbox, and inside it my escape fund. I buried the key under something I love, so I could never forget where. I have forgotten where."},
+    "open": {"if": "flag:box_open",
+      "then": "It is already open, and already empty.",
+      "else": {"if": "has:key",
+        "then": {"say": ["The key turns.", "Gold. Beautiful gold, and every coin carries my face."], "do": ["remove:key", "add:gold", "set:box_open"]},
+        "else": "Locked. The key lies buried under something I love. Not the bust. I checked."}},
+    "use:key": {"if": "flag:box_open",
+      "then": "It is already open.",
+      "else": {"say": ["The key turns.", "Gold. Beautiful gold, and every coin carries my face."], "do": ["remove:key", "add:gold", "set:box_open"]}},
+    "use:cannonball": "I could smash it open, but the noise would bring the whole household, and the household would bring Campbell.",
+    "take": "Too heavy. That is the point of a strongbox."
+  },
+  "hatstand": {
+    "name": "hat stand",
+    "look": "My hat stand. It has held more crowns' worth of hats than any stand in Europe.",
+    "take": "The stand stays. I only need what it holds."
+  },
+  "bicorne": {
+    "name": "spare bicorne",
+    "look": "My spare bicorne, hanging ready for a campaign that keeps not happening.",
+    "take": {"say": "One can never have too many hats. Ask any emperor.", "do": ["add:bicorne", "set:took_bicorne"]}
+  },
+  "beeflag": {
+    "name": "folded flag",
+    "look": "The flag of Elba, folded on the chest. My own design.",
+    "take": {"say": "I will take my flag. A man should travel with his bees.", "do": ["add:beeflag", "set:took_beeflag"]}
+  },
+  "chest": {
+    "name": "linen chest",
+    "look": "A linen chest. Sheets, mostly. Every empire rests on clean sheets.",
+    "open": "Sheets, and a very old cake. I close the chest with respect."
+  },
+  "study_door": {
+    "name": "garden door",
+    "look": "The door out to the garden."
+  },
+
+  "sea_garden": {
+    "name": "sea",
+    "look": "The Tyrrhenian Sea. France lies that way. I need no compass. I need a ship.",
+    "use:spyglass": "Too low. The garden wall and the hills block the open sea. The fort stands higher.",
+    "take": "I have taken many things. Never a sea. The English hold the patent."
+  },
+  "orange_tree": {
+    "name": "orange tree",
+    "look": {"if": "flag:dug",
+      "then": "My orange tree, standing over a fine hole. It forgives me.",
+      "else": "My orange tree. I love it more than most of my marshals. The soil at its foot looks recently loved too."},
+    "take": "I cannot take a tree. I took Egypt, briefly, and even that went easier.",
+    "use": "I pick an orange and smell it. Sweet. Elba does some things well.",
+    "use:spade": {"if": "flag:dug",
+      "then": "I have dug enough. The tree has begun to look at me.",
+      "else": {"say": ["I dig at the foot of the tree.", "Something clinks.", "My key! Exactly where I left it. My memory is perfect. It merely arrives late."], "do": ["add:key", "set:dug"]}},
+    "talk": "I tell the tree it is the finest in the Mediterranean. It bears no fruit of gratitude."
+  },
+  "hole": {
+    "name": "hole",
+    "look": "A hole. My finest earthwork since Toulon.",
+    "use:spade": "I filled it in my heart. The hole remains.",
+    "take": "You cannot take a hole. You can only leave one."
+  },
+  "beehive": {
+    "name": "beehive",
+    "look": "My bees. I put three of their cousins on the flag of Elba. These are the understudies.",
+    "take": "They are busy. I respect busy.",
+    "talk": "I order the bees to hold the line. They buzz in formation. Better discipline than some of my cavalry.",
+    "use:beeflag": "I show the bees their portrait. They are unimpressed. Bees always are.",
+    "use:wine": "Wine for the bees? They already make their own sweetness. Smug creatures."
+  },
+  "spade": {
+    "name": "spade",
+    "look": "A spade, leaning against the shed.",
+    "take": {"say": "A spade. Every emperor should own one. Mine was gathering dust.", "do": ["add:spade", "set:took_spade"]}
+  },
+  "shed": {
+    "name": "garden shed",
+    "look": "The garden shed. My gardener keeps it neater than I kept Spain.",
+    "open": "Inside: rakes, pots, and a spider with the bearing of a Prussian general. I close the door on him.",
+    "take": "I have no need of a shed. I need a ship."
+  },
+  "bench": {
+    "name": "bench",
+    "look": "A bench for contemplating the sea. I contemplated it yesterday, and the day before.",
+    "use": "I sit. I think of France. I stand. I was never a man for sitting.",
+    "take": "It is a bench. It stays where benches stay."
+  },
+  "villa_door": {
+    "name": "villa door",
+    "look": "The door back into my study."
+  },
+  "garden_gate": {
+    "name": "gate to town",
+    "look": "The gate down to Portoferraio."
+  },
+
+  "campbell": {
+    "name": "Colonel Campbell", "article": "",
+    "look": "Colonel Sir Neil Campbell, His Britannic Majesty's Commissioner. My jailer, though he prefers the word companion.",
+    "talk": {"do": ["talk:campbell"]},
+    "take": "@campbell I'm not portable, sire.",
+    "open": "Campbell is a closed book. A British one, with very small print.",
+    "use:*": "@campbell Please don't wave that at me, sire.",
+    "give:*": "@campbell I couldn't possibly accept a gift, sire. It would look like a bribe, and a bribe would look like a plan.",
+    "give:wine": "@campbell Not before noon, sire. Or after it, while I'm on duty. Which I always am.",
+    "give:gold": "@campbell Sire! I shall pretend I didn't see that, and then I shall write it down.",
+    "give:letter": "@campbell I'd rather not read your private letters, sire. Officially."
+  },
+  "cafe_table": {
+    "name": "café table",
+    "look": {"if": "flag:campbell_gone",
+      "then": "The Colonel's chair, empty. Florence must be very persuasive.",
+      "else": "The Colonel's café table. He sits here every day to watch my windows. I wave. He waves. It is very civilized."},
+    "use": "I am an emperor. I do not sit at other men's tables. They sit at mine."
+  },
+  "wine": {
+    "name": "wine crate",
+    "look": "Bottles of Aleatico outside the tavern, warming in the sun.",
+    "take": {"if": "flag:took_wine",
+      "then": "One bottle is a gift. Two bottles is a campaign.",
+      "else": {"say": "A bottle of Aleatico. The tavern keeper will not mind. He owes me for a road.", "do": ["add:wine", "set:took_wine"]}}
+  },
+  "tavern": {
+    "name": "tavern",
+    "look": "The Locanda del Porto. Wine, fish and gossip, in that order.",
+    "open": "Closed until evening. Even the tavern keeps Elban hours.",
+    "use": "Closed until evening. Even the tavern keeps Elban hours."
+  },
+  "tavern_sign": {
+    "name": "tavern sign",
+    "look": "The sign shows a fish wearing a crown. I choose not to take this personally.",
+    "take": "If I take the sign, the fish wins."
+  },
+  "porta": {
+    "name": "Porta a Mare", "article": "the",
+    "look": "The Porta a Mare, the sea gate down to the harbor."
+  },
+  "fort_stairs": {
+    "name": "steps to the fort",
+    "look": "Steps up to Forte Stella, the highest point in town."
+  },
+  "town_path": {
+    "name": "path to the villa",
+    "look": "The path back up to my villa."
+  },
+
+  "sea_fort": {
+    "name": "sea",
+    "look": {"if": "flag:campbell_gone",
+      "then": "The open sea. Something has changed out there, but my eyes were made for maps, not distances.",
+      "else": "The open sea, and on it a sail. English, from the smugness."},
+    "use:spyglass": {"if": "flag:campbell_gone",
+      "then": {"say": ["Empty. Not a sail from here to Corsica.", "The Partridge has gone to Livorno, and the Colonel with her."], "do": ["set:horizon_clear"]},
+      "else": "The Partridge, sixteen guns and an Englishman's patience. While she sits there, nobody leaves Elba."},
+    "take": "One cannot pocket the sea. The English have tried."
+  },
+  "partridge": {
+    "name": "English ship",
+    "look": "The Partridge, the English ship that watches Elba. From here she looks the size of a fingernail, and annoys me just as much.",
+    "use:spyglass": "The Partridge, sixteen guns and an Englishman's patience. While she sits there, nobody leaves Elba.",
+    "use:cannonball": "I could throw it. I would need a much longer arm, and a war.",
+    "talk": "I shout at the Partridge. The wind takes my words to Corsica, which has heard them before."
+  },
+  "lighthouse": {
+    "name": "lighthouse",
+    "look": "The lighthouse. It warns ships away from Elba. I have been trying to get its attention for months.",
+    "open": "Locked. Lighthouses keep their secrets.",
+    "take": "Not even I can carry a lighthouse."
+  },
+  "cannon": {
+    "name": "cannon",
+    "look": "A twelve-pounder, aimed at the sea, which has never surrendered to anyone.",
+    "use": "I aim it at the horizon. The horizon does not flinch.",
+    "use:cannonball": "I could load it, but firing on the English would spoil the surprise.",
+    "take": "Even I cannot pocket a twelve-pounder. Though I have pocketed several Austrian ones."
+  },
+  "cannonballs": {
+    "name": "pile of cannonballs",
+    "look": "A pyramid of cannonballs. Better made than the actual pyramids, and with a clearer purpose.",
+    "take": {"if": "flag:took_cannonball",
+      "then": "One is plenty. I am sentimental, not greedy.",
+      "else": {"say": "I will take one, for old times' sake.", "do": ["add:cannonball", "set:took_cannonball"]}}
+  },
+  "sentry": {
+    "name": "Private Fabri", "article": "",
+    "look": {"if": "flag:sentry_asleep",
+      "then": "Private Fabri, asleep at his post. I will not have him shot. He has earned this.",
+      "else": "Private Fabri of my Elban guard. He watches the English ship. The English ship watches him. Nobody blinks."},
+    "talk": {"if": "flag:sentry_asleep",
+      "then": "Fabri? He snores in perfect time. A drummer's lungs.",
+      "else": {"do": ["talk:sentry"]}},
+    "take": {"if": "flag:sentry_asleep",
+      "then": "I will not carry a sleeping soldier down those stairs. I did enough of that in Russia.",
+      "else": "@sentry With respect, sire, the spyglass stays with me. Watching is all I have to do."},
+    "give:wine": {"if": "flag:sentry_asleep",
+      "then": "He has had enough. So, from the sound of it, has the wall he leans on.",
+      "else": {"say": ["@sentry For me, sire? You're too good.", "@sentry Just a sip. To your health.", "@sentry And to Elba's health...", "@sentry And to the gulls...", "@sentry Zzz..."], "do": ["remove:wine", "set:sentry_asleep"]}},
+    "give:*": {"if": "flag:sentry_asleep",
+      "then": "He sleeps. Gifts can wait.",
+      "else": "@sentry Kind of you, sire, but I'm not allowed to carry anything but the spyglass. Unless it's drinkable."},
+    "use:*": {"if": "flag:sentry_asleep",
+      "then": "Let him sleep. A rested soldier is a forgiving soldier.",
+      "else": "@sentry Sire? I'm on duty, sire."}
+  },
+  "spyglass": {
+    "name": "spyglass",
+    "look": "Fabri's spyglass, rolled from his hand.",
+    "take": {"say": "I borrow it. He will wake to find it gone and assume the gulls took it. They take everything else.", "do": ["add:spyglass", "set:took_spyglass"]}
+  },
+  "fort_stairs_down": {
+    "name": "steps to town",
+    "look": "The steps back down into town."
+  },
+
+  "sea_harbor": {
+    "name": "harbor water",
+    "look": "The harbor. Calm, clear and full of fish who have never heard of me. Restful.",
+    "use:spyglass": "From the quay I see only the harbor mouth. To see the open sea I need height. The fort, perhaps.",
+    "use:cannonball": "I drop it in the water. No. I keep it. I feel we have been through too much together."
+  },
+  "inconstant": {
+    "name": "Inconstant", "article": "the",
+    "look": "The brig Inconstant. Eighteen guns, two masts, and a name I try not to take personally.",
+    "take": "Patience. Very soon, I take her to sea.",
+    "use:beeflag": "My flag already flies from her mast. She knows whose ship she is."
+  },
+  "gangplank": {
+    "name": "gangplank",
+    "look": "The gangplank up to the Inconstant.",
+    "use": {"if": "flag:crew_paid flag:horizon_clear",
+      "then": {"say": ["@boatswain All hands! Make sail for France!", "Elba, you were a kindly prison. I was not made for kindness."], "do": ["end_game"]},
+      "else": {"if": "!flag:crew_paid",
+        "then": "@boatswain Begging your pardon, sire. The men won't hoist a sail until they're paid.",
+        "else": "@boatswain Not with the English watching, sire. Has anyone looked out from somewhere high?"}}
+  },
+  "boatswain": {
+    "name": "Boatswain Mattei", "article": "",
+    "look": "Mattei, boatswain of the Inconstant. He has sailed with me for months, mostly in circles around this island.",
+    "talk": {"do": ["talk:boatswain"]},
+    "take": "@boatswain I'm crew, sire, not cargo.",
+    "give:gold": {"if": "flag:crew_paid",
+      "then": "@boatswain The men are paid, sire. Any more and they'll want to be admirals.",
+      "else": {"say": ["@boatswain Gold, sire! With your face on it, too.", "@boatswain The men will sail anywhere for this. Even France."], "do": ["remove:gold", "set:crew_paid"]}},
+    "give:wine": "@boatswain Not on duty, sire. After France, maybe.",
+    "give:biscuit": "@boatswain I've got a barrel of those, sire. They're for ballast.",
+    "give:*": "@boatswain I'd rather have the men's pay, sire, if it's all the same.",
+    "use:*": "@boatswain Sire? Is that an order?"
+  },
+  "biscuits": {
+    "name": "biscuit barrel",
+    "look": "A barrel of ship's biscuit, provisioned for a voyage nobody admits is coming.",
+    "take": {"if": "flag:took_biscuit",
+      "then": "One biscuit is a snack. Two is a dental campaign.",
+      "else": {"say": "I take a biscuit. It weighs like a cannonball and tastes much the same.", "do": ["add:biscuit", "set:took_biscuit"]}},
+    "open": "It is open. That is how the weevils got in."
+  },
+  "bollard": {
+    "name": "bollard",
+    "look": "A bollard. The rope wrapped around it is the most loyal thing on this island.",
+    "use": "I tug the rope. It holds. I wish my allies had been this rope."
+  },
+  "gulls": {
+    "name": "gulls",
+    "look": "Gulls. They eat what they like, fly where they please, and nobody makes them a Commissioner.",
+    "talk": "I address the gulls. They answer in English.",
+    "give:biscuit": "I offer the gulls a biscuit. They inspect it, consult, and decline. Even the gulls have standards.",
+    "take": "They take from me. Never the other way round."
+  },
+  "harbor_arch": {
+    "name": "town gate",
+    "look": "The arch back into town."
+  }
+}

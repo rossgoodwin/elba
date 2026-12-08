@@ -1,0 +1,262 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://engine/room.gd" id="room"]
+
+[ext_resource type="Script" path="res://engine/hotspot.gd" id="hot"]
+
+[ext_resource type="Script" path="res://engine/cond_sprite.gd" id="cond"]
+
+[ext_resource type="Texture2D" path="res://art/rooms/study.svg" id="bg"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/letter_room.svg" id="t_letter"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/bicorne_room.svg" id="t_bicorne"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/beeflag_room.svg" id="t_beeflag"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/box_open.svg" id="t_box_open"]
+
+[sub_resource type="RectangleShape2D" id="shape_window"]
+size = Vector2(56, 60)
+
+[sub_resource type="RectangleShape2D" id="shape_map"]
+size = Vector2(62, 42)
+
+[sub_resource type="RectangleShape2D" id="shape_bust"]
+size = Vector2(20, 60)
+
+[sub_resource type="RectangleShape2D" id="shape_hatstand"]
+size = Vector2(19, 55)
+
+[sub_resource type="RectangleShape2D" id="shape_bicorne"]
+size = Vector2(25, 13)
+
+[sub_resource type="RectangleShape2D" id="shape_chest"]
+size = Vector2(36, 15)
+
+[sub_resource type="RectangleShape2D" id="shape_beeflag"]
+size = Vector2(30, 11)
+
+[sub_resource type="RectangleShape2D" id="shape_desk"]
+size = Vector2(76, 41)
+
+[sub_resource type="RectangleShape2D" id="shape_letter"]
+size = Vector2(20, 11)
+
+[sub_resource type="RectangleShape2D" id="shape_strongbox"]
+size = Vector2(32, 27)
+
+[sub_resource type="RectangleShape2D" id="shape_study_door"]
+size = Vector2(28, 80)
+
+[node name="Study" type="Node2D"]
+script = ExtResource("room")
+room_id = "study"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Overlays" type="Node2D" parent="."]
+
+[node name="letter" type="Sprite2D" parent="Overlays"]
+position = Vector2(202, 72)
+texture = ExtResource("t_letter")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:took_letter"
+
+[node name="bicorne" type="Sprite2D" parent="Overlays"]
+position = Vector2(72, 40)
+texture = ExtResource("t_bicorne")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:took_bicorne"
+
+[node name="beeflag" type="Sprite2D" parent="Overlays"]
+position = Vector2(106, 84)
+texture = ExtResource("t_beeflag")
+centered = false
+script = ExtResource("cond")
+visible_if = "!flag:took_beeflag"
+
+[node name="box_open" type="Sprite2D" parent="Overlays"]
+position = Vector2(257, 94)
+texture = ExtResource("t_box_open")
+centered = false
+script = ExtResource("cond")
+visible_if = "flag:box_open"
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="window" type="Area2D" parent="Hotspots"]
+position = Vector2(15, 17)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "window"
+default_verb = "look"
+walk_to = Vector2(46, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/window"]
+position = Vector2(28.0, 30.0)
+shape = SubResource("shape_window")
+
+[node name="map" type="Area2D" parent="Hotspots"]
+position = Vector2(90, 20)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "map"
+default_verb = "look"
+walk_to = Vector2(121, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/map"]
+position = Vector2(31.0, 21.0)
+shape = SubResource("shape_map")
+
+[node name="bust" type="Area2D" parent="Hotspots"]
+position = Vector2(154, 44)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "bust"
+default_verb = "look"
+walk_to = Vector2(182, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/bust"]
+position = Vector2(10.0, 30.0)
+shape = SubResource("shape_bust")
+
+[node name="hatstand" type="Area2D" parent="Hotspots"]
+position = Vector2(73, 50)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "hatstand"
+default_verb = "look"
+walk_to = Vector2(84, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/hatstand"]
+position = Vector2(9.5, 27.5)
+shape = SubResource("shape_hatstand")
+
+[node name="bicorne" type="Area2D" parent="Hotspots"]
+position = Vector2(70, 38)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "bicorne"
+default_verb = "look"
+walk_to = Vector2(84, 114)
+face = "auto"
+visible_if = "!flag:took_bicorne"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/bicorne"]
+position = Vector2(12.5, 6.5)
+shape = SubResource("shape_bicorne")
+
+[node name="chest" type="Area2D" parent="Hotspots"]
+position = Vector2(101, 92)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "chest"
+default_verb = "look"
+walk_to = Vector2(119, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/chest"]
+position = Vector2(18.0, 7.5)
+shape = SubResource("shape_chest")
+
+[node name="beeflag" type="Area2D" parent="Hotspots"]
+position = Vector2(104, 82)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "beeflag"
+default_verb = "look"
+walk_to = Vector2(119, 114)
+face = "auto"
+visible_if = "!flag:took_beeflag"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/beeflag"]
+position = Vector2(15.0, 5.5)
+shape = SubResource("shape_beeflag")
+
+[node name="desk" type="Area2D" parent="Hotspots"]
+position = Vector2(178, 66)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "desk"
+default_verb = "look"
+walk_to = Vector2(214, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/desk"]
+position = Vector2(38.0, 20.5)
+shape = SubResource("shape_desk")
+
+[node name="letter" type="Area2D" parent="Hotspots"]
+position = Vector2(199, 69)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "letter"
+default_verb = "look"
+walk_to = Vector2(208, 114)
+face = "auto"
+visible_if = "!flag:took_letter"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/letter"]
+position = Vector2(10.0, 5.5)
+shape = SubResource("shape_letter")
+
+[node name="strongbox" type="Area2D" parent="Hotspots"]
+position = Vector2(256, 93)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "strongbox"
+default_verb = "look"
+walk_to = Vector2(268, 124)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/strongbox"]
+position = Vector2(16.0, 13.5)
+shape = SubResource("shape_strongbox")
+
+[node name="study_door" type="Area2D" parent="Hotspots"]
+position = Vector2(290, 26)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "study_door"
+default_verb = "walk"
+walk_to = Vector2(300, 114)
+face = "auto"
+exit_to = "garden"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/study_door"]
+position = Vector2(14.0, 40.0)
+shape = SubResource("shape_study_door")
+
+[node name="WalkArea" type="Polygon2D" parent="."]
+color = Color(0.3, 1, 0.5, 0.3)
+polygon = PackedVector2Array(8, 109, 312, 109, 318, 142, 2, 142)
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="entry_start" type="Marker2D" parent="Entries"]
+position = Vector2(150, 126)
+metadata/face = "right"
+
+[node name="entry_garden" type="Marker2D" parent="Entries"]
+position = Vector2(292, 118)
+metadata/face = "left"

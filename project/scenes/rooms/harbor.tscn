@@ -1,0 +1,181 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://engine/room.gd" id="room"]
+
+[ext_resource type="Script" path="res://engine/hotspot.gd" id="hot"]
+
+[ext_resource type="Script" path="res://engine/cond_sprite.gd" id="cond"]
+
+[ext_resource type="Texture2D" path="res://art/rooms/harbor.svg" id="bg"]
+
+[ext_resource type="Texture2D" path="res://art/sprites/boatswain.svg" id="t_boatswain"]
+
+[sub_resource type="RectangleShape2D" id="shape_sea_harbor"]
+size = Vector2(320, 88)
+
+[sub_resource type="RectangleShape2D" id="shape_inconstant"]
+size = Vector2(210, 106)
+
+[sub_resource type="RectangleShape2D" id="shape_gangplank"]
+size = Vector2(40, 25)
+
+[sub_resource type="RectangleShape2D" id="shape_boatswain"]
+size = Vector2(22, 54)
+
+[sub_resource type="RectangleShape2D" id="shape_bollard"]
+size = Vector2(12, 15)
+
+[sub_resource type="RectangleShape2D" id="shape_biscuits"]
+size = Vector2(24, 26)
+
+[sub_resource type="RectangleShape2D" id="shape_gulls"]
+size = Vector2(22, 24)
+
+[sub_resource type="RectangleShape2D" id="shape_harbor_arch"]
+size = Vector2(28, 48)
+
+[node name="Harbor" type="Node2D"]
+script = ExtResource("room")
+room_id = "harbor"
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("bg")
+centered = false
+
+[node name="Overlays" type="Node2D" parent="."]
+
+[node name="boatswain" type="Sprite2D" parent="Overlays"]
+position = Vector2(98, 59)
+texture = ExtResource("t_boatswain")
+centered = false
+script = ExtResource("cond")
+visible_if = ""
+
+[node name="Hotspots" type="Node2D" parent="."]
+
+[node name="sea_harbor" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 56)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "sea_harbor"
+default_verb = "look"
+walk_to = Vector2(200, 128)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/sea_harbor"]
+position = Vector2(160.0, 44.0)
+shape = SubResource("shape_sea_harbor")
+
+[node name="inconstant" type="Area2D" parent="Hotspots"]
+position = Vector2(110, 0)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "inconstant"
+default_verb = "look"
+walk_to = Vector2(186, 118)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/inconstant"]
+position = Vector2(105.0, 53.0)
+shape = SubResource("shape_inconstant")
+
+[node name="gangplank" type="Area2D" parent="Hotspots"]
+position = Vector2(194, 88)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "gangplank"
+default_verb = "use"
+walk_to = Vector2(204, 114)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/gangplank"]
+position = Vector2(20.0, 12.5)
+shape = SubResource("shape_gangplank")
+
+[node name="boatswain" type="Area2D" parent="Hotspots"]
+position = Vector2(101, 59)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "boatswain"
+default_verb = "talk"
+walk_to = Vector2(132, 120)
+face = "left"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/boatswain"]
+position = Vector2(11.0, 27.0)
+shape = SubResource("shape_boatswain")
+
+[node name="bollard" type="Area2D" parent="Hotspots"]
+position = Vector2(84, 94)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "bollard"
+default_verb = "look"
+walk_to = Vector2(92, 116)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/bollard"]
+position = Vector2(6.0, 7.5)
+shape = SubResource("shape_bollard")
+
+[node name="biscuits" type="Area2D" parent="Hotspots"]
+position = Vector2(34, 84)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "biscuits"
+default_verb = "look"
+walk_to = Vector2(46, 116)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/biscuits"]
+position = Vector2(12.0, 13.0)
+shape = SubResource("shape_biscuits")
+
+[node name="gulls" type="Area2D" parent="Hotspots"]
+position = Vector2(54, 84)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "gulls"
+default_verb = "look"
+walk_to = Vector2(66, 116)
+face = "auto"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/gulls"]
+position = Vector2(11.0, 12.0)
+shape = SubResource("shape_gulls")
+
+[node name="harbor_arch" type="Area2D" parent="Hotspots"]
+position = Vector2(0, 60)
+monitoring = false
+monitorable = false
+script = ExtResource("hot")
+hotspot_id = "harbor_arch"
+default_verb = "walk"
+walk_to = Vector2(12, 116)
+face = "auto"
+exit_to = "town"
+
+[node name="Shape" type="CollisionShape2D" parent="Hotspots/harbor_arch"]
+position = Vector2(14.0, 24.0)
+shape = SubResource("shape_harbor_arch")
+
+[node name="WalkArea" type="Polygon2D" parent="."]
+color = Color(0.3, 1, 0.5, 0.3)
+polygon = PackedVector2Array(8, 109, 252, 109, 256, 142, 8, 142)
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="entry_town" type="Marker2D" parent="Entries"]
+position = Vector2(20, 120)
+metadata/face = "right"
+
+[node name="entry_start" type="Marker2D" parent="Entries"]
+position = Vector2(150, 124)
+metadata/face = "right"

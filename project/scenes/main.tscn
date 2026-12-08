@@ -1,0 +1,49 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://engine/main.gd" id="main"]
+[ext_resource type="Script" path="res://engine/player.gd" id="player"]
+[ext_resource type="Shader" path="res://shaders/palette.gdshader" id="pal"]
+[ext_resource type="Texture2D" path="res://art/sprites/napoleon_idle.svg" id="n0"]
+[ext_resource type="Texture2D" path="res://art/sprites/napoleon_walk1.svg" id="n1"]
+[ext_resource type="Texture2D" path="res://art/sprites/napoleon_walk2.svg" id="n2"]
+[ext_resource type="Texture2D" path="res://art/sprites/napoleon_walk3.svg" id="n3"]
+[ext_resource type="Texture2D" path="res://art/sprites/napoleon_walk4.svg" id="n4"]
+
+[sub_resource type="SpriteFrames" id="frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("n0")}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("n1")}, {"duration": 1.0, "texture": ExtResource("n2")}, {"duration": 1.0, "texture": ExtResource("n3")}, {"duration": 1.0, "texture": ExtResource("n4")}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="ShaderMaterial" id="palmat"]
+shader = ExtResource("pal")
+shader_parameter/levels = 7.0
+shader_parameter/dither = 0.85
+shader_parameter/warmth = 0.02
+
+[node name="Main" type="Node2D"]
+script = ExtResource("main")
+
+[node name="RoomHolder" type="Node2D" parent="."]
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(150, 126)
+script = ExtResource("player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Player"]
+sprite_frames = SubResource("frames")
+animation = &"idle"
+offset = Vector2(0, -26)
+
+[node name="PaletteFX" type="ColorRect" parent="."]
+material = SubResource("palmat")
+offset_right = 320.0
+offset_bottom = 144.0
+mouse_filter = 2

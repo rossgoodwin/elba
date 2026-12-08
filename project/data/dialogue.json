@@ -1,0 +1,99 @@
+{
+  "campbell": {
+    "greet": {"if": "!flag:met_campbell",
+      "then": {"say": "@campbell Ah, sire. Out for your constitutional?", "do": ["set:met_campbell"]},
+      "else": {"cycle": [
+        "@campbell Sire.",
+        "@campbell Back again, sire? I'm flattered. Or suspicious. Mostly flattered.",
+        "@campbell Sire. Still here, I see. Good. Good."
+      ]}},
+    "options": [
+      {"id": "weather", "text": "Lovely weather, Colonel.",
+        "then": {"cycle": [
+          "@campbell Indeed, sire. Not a cloud. Not a sail.",
+          "@campbell It's always lovely here. That's rather the problem, isn't it?",
+          "@campbell You said that yesterday, sire.",
+          "@campbell I wrote to London about the weather. They wrote back about you."
+        ]}},
+      {"id": "why", "text": "Why are you really on Elba?",
+        "then": ["@campbell To keep you company, sire.", "Company. With a warship.", "@campbell The Partridge is merely decorative."]},
+      {"id": "wife", "text": "Any more post from my wife?", "if": "has:letter",
+        "then": {"say": [
+          "@campbell Nothing new, sire. The post for Elba all comes through Florence.",
+          "You say Florence the way other men say a woman's name.",
+          "@campbell Do I? I hadn't noticed.",
+          "@campbell Florence is very pleasant in February."
+        ], "do": ["set:florence"]}},
+      {"id": "florence", "text": "Is something keeping you from Florence?", "if": "flag:florence !flag:tempted",
+        "then": {"say": [
+          "@campbell Only my duty, sire. And my ears.",
+          "Your ears?",
+          "@campbell A Cossack lance at Fère-Champenoise. There's a doctor in Florence who might help. And friends.",
+          "Friends, plural?",
+          "@campbell One friend. A countess. It's purely musical. She plays the harp."
+        ], "do": ["set:tempted"]}},
+      {"id": "garden", "text": "I have taken up gardening, Colonel.", "if": "flag:dug !flag:told_garden",
+        "then": {"say": [
+          "@campbell Gardening, sire?",
+          "I dug a hole today. A magnificent hole. Tomorrow I may dig another.",
+          "@campbell Well! That is very reassuring. A man who digs holes is not a man who sails off in boats."
+        ], "do": ["set:told_garden"]}},
+      {"id": "go", "text": "Go to Florence, Colonel. What could happen in a week?", "if": "flag:tempted",
+        "then": {"if": "flag:told_garden",
+          "then": {"say": [
+            "@campbell A week...",
+            "@campbell The Partridge could take me to Livorno on the next tide.",
+            "@campbell You'll keep out of trouble, sire?",
+            "I shall tend my oranges.",
+            "@campbell Then I'll go. Good day, sire. Don't do anything historical."
+          ], "do": ["set:campbell_gone", "end_dialogue"]},
+          "else": [
+            "@campbell And leave you here with nothing to do? An idle emperor is the most dangerous kind.",
+            "@campbell If you had some harmless little hobby, sire, I might rest easier."
+          ]}},
+      {"id": "flag", "text": "What do you think of my flag?", "if": "has:beeflag",
+        "then": ["@campbell Very... apian, sire.", "Three golden bees. Industry, loyalty and the sting.", "@campbell The sting. Yes. I'll mention that in my report."]},
+      {"id": "biscuit", "text": "Biscuit, Colonel?", "if": "has:biscuit",
+        "then": ["@campbell Ship's biscuit? I've served at sea, sire. I know what lives in those.", "More for me."]},
+      {"id": "hat", "text": "Would you care to try on my spare hat?", "if": "has:bicorne",
+        "then": ["@campbell Good heavens, no. If I'm seen in that, London will think I've defected.", "It would suit you.", "@campbell That's what worries me."]},
+      {"id": "bye", "text": "Good day, Colonel.",
+        "then": {"say": "@campbell Good day, sire. I'll be right here.", "do": ["end_dialogue"]}}
+    ]
+  },
+
+  "sentry": {
+    "greet": {"cycle": ["@sentry Sire!", "@sentry All quiet, sire.", "@sentry Sire! Still watching, sire."]},
+    "options": [
+      {"id": "watch", "text": "What are you watching, Fabri?",
+        "then": ["@sentry The English ship, sire. The Partridge. I watch her, she watches us.", "And who watches you?", "@sentry ...Nobody, sire. I never thought about it. Nobody."]},
+      {"id": "sleep", "text": "Do you ever sleep?",
+        "then": ["@sentry Never on duty, sire!", "@sentry Well. Unless it's a long watch, and somebody's brought me a drop of something. Then I rest my eyes. Briefly."]},
+      {"id": "wine", "text": "A bottle of Aleatico, for your vigilance.", "if": "has:wine",
+        "then": {"say": ["@sentry For me, sire? You're too good.", "@sentry Just a sip. To your health.", "@sentry And to Elba's health...", "@sentry And to the gulls...", "@sentry Zzz..."],
+          "do": ["remove:wine", "set:sentry_asleep", "end_dialogue"]}},
+      {"id": "bye", "text": "Carry on.",
+        "then": {"say": "@sentry Sire!", "do": ["end_dialogue"]}}
+    ]
+  },
+
+  "boatswain": {
+    "greet": {"cycle": ["@boatswain Sire.", "@boatswain Sire. She's still floating.", "@boatswain Sire. The men are asking questions."]},
+    "options": [
+      {"id": "ready", "text": "Is the Inconstant ready for sea?",
+        "then": {"if": "flag:crew_paid flag:horizon_clear",
+          "then": "@boatswain Ready as she'll ever be, sire. Say the word.",
+          "else": ["@boatswain She's sound, sire. Sails mended, hold provisioned, guns oiled.", "@boatswain All she lacks is a crew that's been paid, and an empty sea."]}},
+      {"id": "sea", "text": "Why do you need an empty sea?",
+        "then": ["@boatswain The English ship watches the harbor, sire.", "@boatswain Someone has to look from high up and tell me she's gone. Then we go."]},
+      {"id": "pay", "text": "Here is the men's pay.", "if": "has:gold !flag:crew_paid",
+        "then": {"say": ["@boatswain Gold, sire! With your face on it, too.", "@boatswain The men will sail anywhere for this. Even France."], "do": ["remove:gold", "set:crew_paid"]}},
+      {"id": "clear", "text": "The horizon is empty. The Partridge is gone.", "if": "flag:horizon_clear",
+        "then": "@boatswain Then the sea is ours, sire."},
+      {"id": "sail", "text": "Make ready to sail.", "if": "flag:crew_paid flag:horizon_clear",
+        "then": {"say": ["@boatswain All hands! Make sail for France!", "Elba, you were a kindly prison. I was not made for kindness."], "do": ["end_game"]}},
+      {"id": "bye", "text": "Carry on.",
+        "then": {"say": "@boatswain Aye, sire.", "do": ["end_dialogue"]}}
+    ]
+  }
+}
